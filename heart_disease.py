@@ -100,6 +100,18 @@ def train_model_silently():
     ])
     model.fit(X_train, y_train)
 
+    #accuracy calculation
+    y_pred = model.predict(X_test)
+
+    from sklearn.metrics import accuracy_score
+    accuracy = accuracy_score(y_test, y_pred)
+
+    print(f"✅ Model Accuracy: {accuracy*100:.2f}%")
+
+
+    return model,accuracy   # Return the trained AI model
+
+
     return model   # Return the trained AI model
 
 
@@ -565,8 +577,9 @@ if __name__ == "__main__":
 
     # Step 1: Train the AI model (runs once, silently)
     print("🤖  Training the AI model on real heart disease data...")
-    model = train_model_silently()
+    model,accuracy = train_model_silently()
     print("✅  AI model is ready!\n")
+    print(f"📊 Model Accuracy: {accuracy*100:.2f}%\n")
 
     # Step 2: Run the checker (loops if user wants to check again)
     while True:
